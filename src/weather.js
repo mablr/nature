@@ -2,12 +2,12 @@ import * as THREE from 'three/webgpu';
 import { U, T } from './core.js';
 // sun = éclairement solaire (relatif à un ciel moyen de radiance 1) ; gain = luminosité du ciel
 export const STATES = {
-  brume:     { sky: 'mist',     gain: 1.00, sun: 0.0,  fog: .0130, low: .017, rain: 0,   wet: .72, wind: .16, storm: 0, drip: .35, puddle: .75, key: 1.02, warm: -.22, sat: 1.0, ap: .9, noir: .16, dur: 75 },
-  eclaircie: { sky: 'sunny',    gain: .95,  sun: 17,   fog: .0052, low: .007, rain: 0,  wet: .80, wind: .22, storm: 0, drip: .7,  puddle: .85, key: 1.0,  warm: .10,  sat: 1.08, ap: 1.0, noir: .065, dur: 100 },
-  couvert:   { sky: 'overcast', gain: 1.0,  sun: 0,    fog: .0042, low: .004, rain: 0,  wet: .55, wind: .48, storm: 0, drip: .1,  puddle: .7,  key: 1.05, warm: -.1,  sat: 1.02, ap: 1.0, noir: .085, dur: 50 },
-  pluie:     { sky: 'mist',     gain: .62,  sun: 0,    fog: .0100, low: .008, rain: .6, wet: 1,   wind: .38, storm: 0, drip: 1,   puddle: 1,   key: .82,  warm: -.35, sat: .98, ap: .9, noir: .12, dur: 80 },
-  orage:     { sky: 'storm',    gain: .34,  sun: 0,    fog: .0120, low: .008, rain: 1,  wet: 1,   wind: 1.05, storm: 1, drip: 1,  puddle: 1.1, key: .62,  warm: -.45, sat: .90, ap: .9, noir: .075, dur: 75 },
-  rayons:    { sky: 'sunny',    gain: .80,  sun: 21,   fog: .0110, low: .016, rain: 0,  wet: 1,   wind: .14, storm: 0, drip: 1,   puddle: 1.1, key: .98,  warm: .15,  sat: 1.10, ap: 1.1, noir: .035, dur: 110 },
+  brume:     { sky: 'mist',     gain: 1.00, sun: 0.0,  fog: .0070, low: .0092, rain: 0,   wet: .72, wind: .16, storm: 0, drip: .35, puddle: .75, key: 1.02, warm: -.22, sat: 1.0, ap: .9, noir: .16, dur: 75 },
+  eclaircie: { sky: 'sunny',    gain: .95,  sun: 17,   fog: .0028, low: .0038, rain: 0,  wet: .80, wind: .22, storm: 0, drip: .7,  puddle: .85, key: 1.0,  warm: .10,  sat: 1.08, ap: 1.0, noir: .065, dur: 100 },
+  couvert:   { sky: 'overcast', gain: 1.0,  sun: 0,    fog: .0023, low: .0022, rain: 0,  wet: .55, wind: .48, storm: 0, drip: .1,  puddle: .7,  key: 1.05, warm: -.1,  sat: 1.02, ap: 1.0, noir: .085, dur: 50 },
+  pluie:     { sky: 'mist',     gain: .62,  sun: 0,    fog: .0054, low: .0043, rain: .6, wet: 1,   wind: .38, storm: 0, drip: 1,   puddle: 1,   key: .82,  warm: -.35, sat: .98, ap: .9, noir: .12, dur: 80 },
+  orage:     { sky: 'storm',    gain: .34,  sun: 0,    fog: .0065, low: .0043, rain: 1,  wet: 1,   wind: 1.05, storm: 1, drip: 1,  puddle: 1.1, key: .62,  warm: -.45, sat: .90, ap: .9, noir: .075, dur: 75 },
+  rayons:    { sky: 'sunny',    gain: .80,  sun: 21,   fog: .0073, low: .0106, rain: 0,  wet: 1,   wind: .14, storm: 0, drip: 1,   puddle: 1.1, key: .98,  warm: .15,  sat: 1.10, ap: 1.1, noir: .035, dur: 110 },
 };
 export const CYCLE = ['brume', 'eclaircie', 'couvert', 'pluie', 'orage', 'pluie', 'rayons'];
 const CALM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
