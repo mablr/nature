@@ -160,7 +160,7 @@ export class Riviere {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(idx), 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e9); return g;
     };
     // les rides voyagent avec le courant : la reprojection temporelle les suit au lieu de les étaler
-    const avant = Fn(([P]) => { const t = riv(P.xz, [Riv.T1])[0], v = t.yz.toVar(), k = smoothstep(.28, .85, length(v)).mul(U.dt).mul(.75), c = U.prevViewProj.mul(vec4(P.sub(vec3(v.x.mul(k), 0, v.y.mul(k))), 1)); return c.xy.div(c.w); });
+    const avant = Fn(([P]) => { const t = riv(P.xz, [Riv.T1])[0], v = t.yz.toVar(), k = smoothstep(.28, .85, length(v)).mul(U.dt).mul(.2), c = U.prevViewProj.mul(vec4(P.sub(vec3(v.x.mul(k), 0, v.y.mul(k))), 1)); return c.xy.div(c.w); });
     const m = new THREE.NodeMaterial(); m.name = 'ruisseau'; m.side = THREE.DoubleSide;
     m.vertexNode = Fn(() => {
       const a = attribute('position', 'vec3'), r = Riv.rc.add(int(a.z)).toVar(), rr = r.mod(N).add(N).mod(N).toVar(), c = int(a.x), o = textureLoad(Riv.off, ivec2(rr, 0), int(0)).x, ox = Riv.ox;
@@ -196,7 +196,7 @@ const eauFrag = vP => Fn(() => {
   const vb = volB(P), vis = vb.r.mul(vb.r), sky = shIrr(vec3(0, 1, 0)).add(U.flash.mul(.5)), so = canopy(P).mul(cloudAt(xz)).mul(U.shadowOn).toVar();
   // caustiques : la même surface concentre le soleil sur le fond
   const ride = (q, s, r) => { const n = texture(T.noise, q.mul(s).add(r)).g; return abs(n.mul(2).sub(1)).oneMinus(); }, ca = min(ride(bxz.sub(flot.mul(p0.sub(.5).mul(TAU * .7))), 1.1, c0).mul(w0).add(ride(bxz.sub(flot.mul(p1.sub(.5).mul(TAU * .7))), 1.1, c1).mul(w1)), ride(bxz.add(vec2(U.time.mul(.05), 0)), .83, vec2(.3, .6))).toVar(), foy = mix(float(1), pow(ca, 7).mul(5.5).add(.45), smoothstep(.02, .16, t).mul(smoothstep(.9, .3, t)).mul(smoothstep(.03, .008, px)));
-  const E = sky.mul(vis.add(.10)).add(U.sunColor.mul(vb.g.mul(vb.g)).mul(.05)).toVar(), Es = U.sunColor.mul(so).mul(.23).mul(foy);
+  const E = sky.mul(vis.add(.10)).add(U.sunColor.mul(vb.g.mul(vb.g)).mul(.05)).toVar(), Es = U.sunColor.mul(so).mul(.15).mul(foy);
   const ab = exp(vec3(-.75, -1.25, -2.6).mul(mix(float(1), float(3.2), crue)).mul(path.add(t))).toVar();
   const under = vec3(0).toVar(); under.assign(bc.mul(.46).mul(E.add(Es)).mul(ab).add(vec3(.013, .011, .006).mul(mix(float(1), float(3.5), crue)).mul(E.add(Es.mul(.5))).mul(ab.g.oneMinus())));
   under.assign(mix(under, vec3(.20, .24, .21).mul(E.add(Es.mul(.6))), smoothstep(.25, .9, ecume).mul(.16)));

@@ -11,7 +11,7 @@ const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i
 
 export class Frame {
   constructor(renderer, camera) {
-    this.r = renderer; this.cam = camera; this.scale = 0.67; this.idx = 0; this.reset = 3;
+    this.r = renderer; this.cam = camera; this.scale = 0.67; this.idx = 0; this.reset = 3; this.reflK = .5;
     const g = this.g = new THREE.RenderTarget(4, 4, { count: 3, type: THREE.HalfFloatType, depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     g.textures[0].name = 'color'; g.textures[1].name = 'aux'; g.textures[2].name = 'vel';
     g.textures[1].type = THREE.UnsignedByteType; g.textures[2].format = THREE.RGFormat;
@@ -30,7 +30,7 @@ export class Frame {
     this.g.setSize(rw, rh); this.lit.setSize(rw, rh); const hw = Math.ceil(rw / 2), hh = Math.ceil(rh / 2);
     this.ao.setSize(hw, hh); this.gi.forEach(t => t.setSize(hw, hh)); this.vol.setSize(hw, hh); this.volH.forEach(t => t.setSize(hw, hh)); this.hist.forEach(t => t.setSize(w, h)); this.lens.setSize(w, h);
     let a = w, b = h; this.blo.forEach((t, i) => { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); t.setSize(a, b); if (i < 6) this.up[i].setSize(a, b); });
-    this.refl.setSize(Math.max(64, Math.round(rw * .5)), Math.max(64, Math.round(rh * .5)));
+    this.refl.setSize(Math.max(64, Math.round(rw * this.reflK)), Math.max(64, Math.round(rh * this.reflK)));
     this.u.rres.value.set(rw, rh); this.u.ores.value.set(w, h); if (!meme) this.reset = 3; this.resetVol = 3;
   }
   _passes() {

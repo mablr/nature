@@ -12,7 +12,7 @@ import { Walker } from './walker.js';
 import { buildParticles } from './particles.js';
 
 const P = new URLSearchParams(location.search), $ = id => document.getElementById(id), BASE = 'assets/';
-const QUAL = { basse: { scale: .5, maxPx: 1.6e6, density: .6, lod: .72, texHi: 1024, texLo: 512 }, haute: { scale: .62, maxPx: 2.2e6, density: 1, lod: 1, texHi: 2048, texLo: 1024 }, ultra: { scale: .77, maxPx: 3.7e6, density: 1, lod: 1.35, texHi: 2048, texLo: 1024 } };
+const QUAL = { basse: { refl: .5, scale: .5, maxPx: 1.6e6, density: .6, lod: .72, texHi: 1024, texLo: 512 }, haute: { refl: .8, scale: .62, maxPx: 2.2e6, density: 1, lod: 1, texHi: 2048, texLo: 1024 }, ultra: { scale: .77, maxPx: 3.7e6, density: 1, lod: 1.35, texHi: 2048, texLo: 1024 } };
 export const App = window.App = { ready: false };
 const prog = (k, t) => { const e = $('bar'); if (e) { e.style.transform = `scaleX(${k})`; $('etape').textContent = t; } };
 
@@ -30,7 +30,7 @@ async function boot() {
   await loadWorld(BASE); await loadRiviere(BASE); prog(.12, 'Le ciel'); const skies = await loadSkies(BASE);
   let n = 0; await loadTextures(BASE, q, () => { n++; prog(.15 + .55 * n / 58, 'Écorces, mousses, feuilles mortes'); });
   const cam = new THREE.PerspectiveCamera(43, 16 / 9, U.near.value, U.far.value); cam.matrixAutoUpdate = true;
-  const frame = App.frame = new Frame(renderer, cam); frame.scale = q.scale;
+  const frame = App.frame = new Frame(renderer, cam); frame.scale = q.scale; frame.reflK = q.refl;
   const inst = App.inst = new Instancer(); prog(.72, 'Les arbres'); const A = App.assets = await buildKinds(BASE, inst, q);
   const S = inst.scenes, terrain = buildTerrain(S.main); const riviere = App.riviere = new Riviere(renderer, S.main); riviere.init(); const parts = App.parts = buildParticles(frame);
   const lm = A.M.feuille_hetre_a_L0; if (lm) parts.setLeaf(T.plantC, 0, [[lm.uvMin[0], lm.uvMin[1], lm.uvExt[0], lm.uvExt[1]]]);
