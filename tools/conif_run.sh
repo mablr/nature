@@ -1,0 +1,3 @@
+#!/bin/bash
+# construit puis photographie chaque accessoire : tools/conif_run.sh nom...
+cd "$(dirname "$0")/.."; for n in "$@"; do python3 tools/conif_props.py $n && python3 tools/conif_props_shot.py $n | grep -v Saved; done; echo TERMINE

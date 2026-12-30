@@ -1,0 +1,269 @@
+{
+ "rocher_a": {
+  "file": "assets/props/rocher_a.json",
+  "tex": "prop_rocher_a",
+  "radius": 0.922,
+  "height": 0.573,
+  "lod": [
+   "rocher_a_L0",
+   "rocher_a_L1",
+   "rocher_a_L2"
+  ],
+  "colliderRadius": 0.689,
+  "kind": "rock",
+  "min": [
+   -0.775,
+   -0.579,
+   -0.822
+  ],
+  "max": [
+   0.833,
+   0.573,
+   0.752
+  ]
+ },
+ "rocher_b": {
+  "file": "assets/props/rocher_b.json",
+  "tex": "prop_rocher_b",
+  "radius": 0.715,
+  "height": 0.524,
+  "lod": [
+   "rocher_b_L0",
+   "rocher_b_L1",
+   "rocher_b_L2"
+  ],
+  "colliderRadius": 0.484,
+  "kind": "rock",
+  "min": [
+   -0.379,
+   -0.286,
+   -0.689
+  ],
+  "max": [
+   0.626,
+   0.524,
+   0.47
+  ]
+ },
+ "rocher_c": {
+  "file": "assets/props/rocher_c.json",
+  "tex": "prop_rocher_c",
+  "radius": 0.4,
+  "height": 0.233,
+  "lod": [
+   "rocher_c_L0",
+   "rocher_c_L1",
+   "rocher_c_L2"
+  ],
+  "colliderRadius": 0.315,
+  "kind": "rock",
+  "min": [
+   -0.395,
+   -0.101,
+   -0.364
+  ],
+  "max": [
+   0.346,
+   0.233,
+   0.309
+  ]
+ },
+ "rocher_d": {
+  "file": "assets/props/rocher_d.json",
+  "tex": "prop_rocher_d",
+  "radius": 0.201,
+  "height": 0.121,
+  "lod": [
+   "rocher_d_L0",
+   "rocher_d_L1",
+   "rocher_d_L2"
+  ],
+  "colliderRadius": 0.107,
+  "kind": "rock",
+  "min": [
+   -0.18,
+   -0.026,
+   -0.112
+  ],
+  "max": [
+   0.18,
+   0.121,
+   0.112
+  ]
+ },
+ "tronc_couche_a": {
+  "file": "assets/props/tronc_couche_a.json",
+  "tex": "prop_tronc_couche_a",
+  "radius": 2.84,
+  "height": 0.282,
+  "lod": [
+   "tronc_couche_a_L0",
+   "tronc_couche_a_L1",
+   "tronc_couche_a_L2"
+  ],
+  "colliderRadius": 0.3,
+  "kind": "log",
+  "min": [
+   -2.84,
+   -0.118,
+   -0.242
+  ],
+  "max": [
+   2.84,
+   0.282,
+   0.216
+  ],
+  "collider": {
+   "type": "capsule",
+   "axis": "x",
+   "x0": -2.84,
+   "x1": 2.84,
+   "r": 0.24
+  }
+ },
+ "tronc_couche_b": {
+  "file": "assets/props/tronc_couche_b.json",
+  "tex": "prop_tronc_couche_b",
+  "radius": 1.587,
+  "height": 0.391,
+  "lod": [
+   "tronc_couche_b_L0",
+   "tronc_couche_b_L1",
+   "tronc_couche_b_L2"
+  ],
+  "colliderRadius": 0.3,
+  "kind": "log",
+  "min": [
+   -1.57,
+   -0.297,
+   -0.356
+  ],
+  "max": [
+   1.583,
+   0.391,
+   0.419
+  ],
+  "collider": {
+   "type": "capsule",
+   "axis": "x",
+   "x0": -1.57,
+   "x1": 1.583,
+   "r": 0.2
+  }
+ },
+ "souche_a": {
+  "file": "assets/props/souche_a.json",
+  "tex": "prop_souche_a",
+  "radius": 0.528,
+  "height": 0.653,
+  "lod": [
+   "souche_a_L0",
+   "souche_a_L1",
+   "souche_a_L2"
+  ],
+  "colliderRadius": 0.32,
+  "kind": "stump",
+  "min": [
+   -0.602,
+   -0.224,
+   -0.655
+  ],
+  "max": [
+   0.612,
+   0.653,
+   0.522
+  ]
+ },
+ "souche_b": {
+  "file": "assets/props/souche_b.json",
+  "tex": "prop_souche_b",
+  "radius": 0.574,
+  "height": 0.507,
+  "lod": [
+   "souche_b_L0",
+   "souche_b_L1",
+   "souche_b_L2"
+  ],
+  "colliderRadius": 0.32,
+  "kind": "cut",
+  "min": [
+   -0.96,
+   -0.242,
+   -0.904
+  ],
+  "max": [
+   0.954,
+   0.507,
+   0.907
+  ]
+ },
+ "branche_a": {
+  "file": "assets/props/branche_a.json",
+  "tex": "prop_branche_a",
+  "radius": 0.997,
+  "height": 0.259,
+  "lod": [
+   "branche_a_L0",
+   "branche_a_L1",
+   "branche_a_L2"
+  ],
+  "colliderRadius": 0.0,
+  "kind": "branch",
+  "min": [
+   -0.958,
+   -0.047,
+   -0.319
+  ],
+  "max": [
+   0.983,
+   0.259,
+   0.263
+  ]
+ },
+ "branche_b": {
+  "file": "assets/props/branche_b.json",
+  "tex": "prop_branche_b",
+  "radius": 0.602,
+  "height": 0.092,
+  "lod": [
+   "branche_b_L0",
+   "branche_b_L1",
+   "branche_b_L2"
+  ],
+  "colliderRadius": 0.0,
+  "kind": "branch",
+  "min": [
+   -0.599,
+   -0.007,
+   -0.069
+  ],
+  "max": [
+   0.6,
+   0.092,
+   0.109
+  ]
+ },
+ "branche_c": {
+  "file": "assets/props/branche_c.json",
+  "tex": "prop_branche_c",
+  "radius": 0.332,
+  "height": 0.074,
+  "lod": [
+   "branche_c_L0",
+   "branche_c_L1",
+   "branche_c_L2"
+  ],
+  "colliderRadius": 0.0,
+  "kind": "branch",
+  "min": [
+   -0.332,
+   -0.006,
+   -0.066
+  ],
+  "max": [
+   0.331,
+   0.074,
+   0.051
+  ]
+ }
+}

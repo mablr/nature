@@ -1,0 +1,14 @@
+// node tools/shot.js nom "query" 'code async(App)' [images] : capture d'une vue de contrôle (WebGPU logiciel)
+const {chromium}=require('playwright');const [,,name,query='',code='',n='10']=process.argv;
+(async()=>{const b=await chromium.launch({args:['--enable-unsafe-webgpu','--use-webgpu-adapter=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-watchdog']});
+const p=await b.newPage({viewport:{width:640,height:360}});const log=[];p.on('console',m=>{if(m.type()!=='log'&&m.type()!=='debug')log.push(m.type()+': '+m.text().slice(0,900))});p.on('pageerror',e=>log.push('EXC '+String(e.stack||e).slice(0,900)));
+const t0=Date.now(),W=+(/w=(\d+)/.exec(query)||[0,960])[1],H=+(/h=(\d+)/.exec(query)||[0,540])[1];
+await p.goto(`http://127.0.0.1:8123/${process.env.PAGE||"dev.html"}?test&muet&${query}&w=${W}&h=${H}`);
+await p.waitForFunction(()=>window.App&&(App.ready||App.fail),null,{timeout:+process.env.TO||50000,polling:300}).catch(async()=>{console.log('LENT',await p.evaluate(()=>document.getElementById('etape')?.textContent+' '+(window.App?.errors||[]).slice(0,3)).catch(e=>e.message));console.log(log.slice(0,14).join('\n'));await b.close();process.exit(1)});
+const f=await p.evaluate(()=>App.fail);if(f){console.log('FAIL',f);console.log(log.slice(0,12).join('\n'));await b.close();process.exit(1)}
+console.log('prêt',((Date.now()-t0)/1000).toFixed(1)+'s');
+const shots=code.split('@@');for(let k=0;k<shots.length;k++){
+const r=await p.evaluate(async([c,n])=>{const A=App;await eval('(async()=>{'+c+'})()');if(window.DUMP){A.frame.out0=A.frame.out;A.frame.out=DUMP;}const t=performance.now();for(let i=0;i<(A.frame.out0?0:n);i++){A.step(1/30);await A.renderer.backend.device.queue.onSubmittedWorkDone()}
+if(!A.frame.out0)A.step(1/30);const o=A.frame.out;if(A.frame.out0){A.frame.out=A.frame.out0;delete A.frame.out0;delete window.DUMP}const px=await A.renderer.readRenderTargetPixelsAsync(o,0,0,o.width,o.height);let s='';const u=new Uint8Array(px.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));const st=await A.stats().catch(()=>({tri:0,r:{}}));return{ms:(performance.now()-t)/(n+1),img:btoa(s),W:o.width,H:o.height,L:u.length,tri:st.tri,r:st.r,err:A.errors}},[shots[k],+n]);
+const out=`shots/${name}${shots.length>1?'_'+k:''}.png`;await require('sharp')((()=>{const b=Buffer.from(r.img,'base64'),bpr=Math.round(r.L/r.H),q=Buffer.alloc(r.W*r.H*4);for(let y=0;y<r.H;y++)b.copy(q,y*r.W*4,y*bpr,y*bpr+r.W*4);return q})(),{raw:{width:r.W,height:r.H,channels:4}}).removeAlpha().png().toFile(out);console.log(out,'ms/img',r.ms.toFixed(0),'tris',(r.tri/1e6).toFixed(2)+'M',process.env.V?JSON.stringify(r.r):'');if(r.err)console.log('GPU',[...new Set(r.err)].slice(0,3).join('\n---\n').slice(0,1500))}
+console.log([...new Set(log)].slice(0,14).join('\n'));await b.close()})().catch(e=>{console.log('ERR',e.message.slice(0,1500));process.exit(1)});

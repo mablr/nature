@@ -1,0 +1,170 @@
+{
+ "hetre_a": {
+  "file": "assets/trees/hetre_a.json",
+  "height": 28.145,
+  "crownRadius": 5.186,
+  "crownBase": 10.595,
+  "trunkRadius": 0.375,
+  "species": "Fagus sylvatica",
+  "barkTex": "bark_hetre",
+  "leafTex": "leaf_hetre",
+  "barkUvAspect": 2,
+  "lod": {
+   "L0": {
+    "tris": 76397,
+    "bark": 47197,
+    "leaf": 29200
+   },
+   "L1": {
+    "tris": 16144,
+    "bark": 7092,
+    "leaf": 9052
+   },
+   "L2": {
+    "tris": 2856,
+    "bark": 508,
+    "leaf": 2348
+   }
+  }
+ },
+ "hetre_c": {
+  "file": "assets/trees/hetre_c.json",
+  "height": 7.092,
+  "crownRadius": 2.849,
+  "crownBase": 1.23,
+  "trunkRadius": 0.045,
+  "species": "Fagus sylvatica",
+  "barkTex": "bark_hetre",
+  "leafTex": "leaf_hetre",
+  "barkUvAspect": 2,
+  "lod": {
+   "L0": {
+    "tris": 57596,
+    "bark": 27900,
+    "leaf": 29696
+   },
+   "L1": {
+    "tris": 8250,
+    "bark": 4714,
+    "leaf": 3536
+   },
+   "L2": {
+    "tris": 1186,
+    "bark": 402,
+    "leaf": 784
+   }
+  }
+ },
+ "hetre_d": {
+  "file": "assets/trees/hetre_d.json",
+  "height": 1.544,
+  "crownRadius": 0.634,
+  "crownBase": 0.292,
+  "trunkRadius": 0.006,
+  "species": "Fagus sylvatica",
+  "barkTex": "bark_hetre",
+  "leafTex": "leaf_hetre",
+  "barkUvAspect": 2,
+  "lod": {
+   "L0": {
+    "tris": 4846,
+    "bark": 2646,
+    "leaf": 2200
+   },
+   "L1": {
+    "tris": 739,
+    "bark": 339,
+    "leaf": 400
+   },
+   "L2": {
+    "tris": 281,
+    "bark": 33,
+    "leaf": 248
+   }
+  }
+ },
+ "hetre_b": {
+  "file": "assets/trees/hetre_b.json",
+  "height": 23.457,
+  "crownRadius": 3.382,
+  "crownBase": 10.919,
+  "trunkRadius": 0.19,
+  "species": "Fagus sylvatica",
+  "barkTex": "bark_hetre",
+  "leafTex": "leaf_hetre",
+  "barkUvAspect": 2,
+  "lod": {
+   "L0": {
+    "tris": 47760,
+    "bark": 27760,
+    "leaf": 20000
+   },
+   "L1": {
+    "tris": 9604,
+    "bark": 3404,
+    "leaf": 6200
+   },
+   "L2": {
+    "tris": 2060,
+    "bark": 332,
+    "leaf": 1728
+   }
+  }
+ },
+ "chene_a": {
+  "file": "assets/trees/chene_a.json",
+  "height": 24.867,
+  "crownRadius": 7.164,
+  "crownBase": 9.558,
+  "trunkRadius": 0.425,
+  "species": "Quercus petraea",
+  "barkTex": "bark_chene",
+  "leafTex": "leaf_chene",
+  "barkUvAspect": 1,
+  "lod": {
+   "L0": {
+    "tris": 78003,
+    "bark": 48803,
+    "leaf": 29200
+   },
+   "L1": {
+    "tris": 16738,
+    "bark": 7686,
+    "leaf": 9052
+   },
+   "L2": {
+    "tris": 2934,
+    "bark": 694,
+    "leaf": 2240
+   }
+  }
+ },
+ "chene_b": {
+  "file": "assets/trees/chene_b.json",
+  "height": 18.756,
+  "crownRadius": 5.36,
+  "crownBase": 7.641,
+  "trunkRadius": 0.225,
+  "species": "Quercus petraea",
+  "barkTex": "bark_chene",
+  "leafTex": "leaf_chene",
+  "barkUvAspect": 1,
+  "lod": {
+   "L0": {
+    "tris": 54835,
+    "bark": 31635,
+    "leaf": 23200
+   },
+   "L1": {
+    "tris": 11703,
+    "bark": 4511,
+    "leaf": 7192
+   },
+   "L2": {
+    "tris": 2408,
+    "bark": 464,
+    "leaf": 1944
+   }
+  }
+ }
+}

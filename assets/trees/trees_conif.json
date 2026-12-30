@@ -1,0 +1,95 @@
+{
+ "sapin_a": {
+  "file": "assets/trees/sapin_a.json",
+  "height": 28.77,
+  "crownRadius": 3.1,
+  "crownBase": 10.2,
+  "trunkRadius": 0.31,
+  "species": "sapin",
+  "barkTex": "bark_sapin",
+  "leafTex": "leaf_sapin",
+  "lod": [
+   [
+    "sapin_a_bark_L0",
+    "sapin_a_leaf_L0"
+   ],
+   [
+    "sapin_a_bark_L1",
+    "sapin_a_leaf_L1"
+   ],
+   [
+    "sapin_a_bark_L2",
+    "sapin_a_leaf_L2"
+   ]
+  ]
+ },
+ "sapin_b": {
+  "file": "assets/trees/sapin_b.json",
+  "height": 17.35,
+  "crownRadius": 2.0,
+  "crownBase": 4.4,
+  "trunkRadius": 0.145,
+  "species": "sapin",
+  "barkTex": "bark_sapin",
+  "leafTex": "leaf_sapin",
+  "lod": [
+   [
+    "sapin_b_bark_L0",
+    "sapin_b_leaf_L0"
+   ],
+   [
+    "sapin_b_bark_L1",
+    "sapin_b_leaf_L1"
+   ],
+   [
+    "sapin_b_bark_L2",
+    "sapin_b_leaf_L2"
+   ]
+  ]
+ },
+ "sapin_c": {
+  "file": "assets/trees/sapin_c.json",
+  "height": 2.71,
+  "crownRadius": 0.85,
+  "crownBase": 0.1,
+  "trunkRadius": 0.027,
+  "species": "sapin",
+  "barkTex": "bark_sapin",
+  "leafTex": "leaf_sapin",
+  "lod": [
+   [
+    "sapin_c_bark_L0",
+    "sapin_c_leaf_L0"
+   ],
+   [
+    "sapin_c_bark_L1",
+    "sapin_c_leaf_L1"
+   ],
+   [
+    "sapin_c_bark_L2",
+    "sapin_c_leaf_L2"
+   ]
+  ]
+ },
+ "chandelle_a": {
+  "file": "assets/trees/chandelle_a.json",
+  "height": 7.72,
+  "crownRadius": 0.5,
+  "crownBase": 0.0,
+  "trunkRadius": 0.215,
+  "species": "chandelle",
+  "barkTex": "bark_chandelle",
+  "leafTex": null,
+  "lod": [
+   [
+    "chandelle_a_bark_L0"
+   ],
+   [
+    "chandelle_a_bark_L1"
+   ],
+   [
+    "chandelle_a_bark_L2"
+   ]
+  ]
+ }
+}

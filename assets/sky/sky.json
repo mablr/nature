@@ -1,0 +1,526 @@
+{
+ "_doc": {
+  "envFormat": "PNG RVB opaque 512x512, donnees brutes (colorSpace=NoColorSpace, filtre nearest, sans mipmaps, colorSpaceConversion none). Moitie HAUTE (lignes 0-255) = mantisse RVB, moitie BASSE (lignes 256-511) = exposant E replique sur RVB. radiance = (RVB8/255) * 2^(E8-128). Decoder avant tout filtrage (ex. dans une Float/HalfFloat 512x256).",
+  "mapping": "equirectangulaire three.js : u=atan2(z,x)/(2pi)+0.5, v(haut->bas)=0.5-asin(y)/pi ; monde Y haut",
+  "bgFormat": "sRGB 2048x1024, couleur lineaire = 1-exp(-bgK*L) par canal ; inverse L = -ln(1-c)/bgK, meme normalisation que env",
+  "normalisation": "luminance moyenne (ponderee angle solide) de l hemisphere superieur = 1.0 ; multiplier par relativeScale pour l ecart d exposition entre meteos (echelle photometrique plausible, overcast = 1 ~ 2500 cd/m2 ; valeurs choisies, pas mesurees). sourceMeanLuminance = moyenne brute du HDRI.",
+  "lowerHemisphere": "sous l horizon : fondu -0.5..-10 deg vers groundColor (rebond de sous-bois) dans env ; couleur d horizon prolongee dans bg",
+  "sh": "9 lignes x RVB, base reelle standard Y haut, ordre [Y00, Y1-1(y), Y10(z), Y11(x), Y2-2(xy), Y2-1(yz), Y20(3z2-1), Y21(xz), Y22(x2-y2)], constantes .282095 .488603 1.092548 .315392 .546274 (= THREE.SphericalHarmonics3). shRadiance : coefficients de radiance, directement utilisables dans THREE.LightProbe. shIrradiance = shRadiance * [pi, 2pi/3 x3, pi/4 x5] : E(n)=somme c_i*Y_i(n), radiosite diffuse = albedo/pi*E.",
+  "sun": "sunny : disque retire et adouci, halo garde ; ajouter une directionnelle depuis sunDir (vers le soleil). removedSunNormalIrradiance = eclairement normal retire du HDRI, memes unites ; suggestedSun* = proposition artistique (matin d octobre voile)."
+ },
+ "overcast": {
+  "source": "Poly Haven mud_road_puresky (CC0)",
+  "env": "overcast_512.png",
+  "bg": "overcast_bg.webp",
+  "sourceMeanLuminance": 0.5052,
+  "relativeScale": 1.0,
+  "meanColorUpper": [
+   0.9883,
+   0.998,
+   1.0548
+  ],
+  "horizonColor": [
+   0.6224,
+   0.6228,
+   0.6422
+  ],
+  "zenithColor": [
+   1.3689,
+   1.3898,
+   1.499
+  ],
+  "groundColor": [
+   0.1285,
+   0.0948,
+   0.0633
+  ],
+  "bgK": 1.15,
+  "maxLuminance": 1.64,
+  "shRadiance": [
+   [
+    2.05947,
+    2.02305,
+    2.07653
+   ],
+   [
+    1.51525,
+    1.58753,
+    1.74438
+   ],
+   [
+    -0.06643,
+    -0.06667,
+    -0.07077
+   ],
+   [
+    0.09026,
+    0.09077,
+    0.09724
+   ],
+   [
+    0.03168,
+    0.03215,
+    0.03992
+   ],
+   [
+    -0.06476,
+    -0.06538,
+    -0.0717
+   ],
+   [
+    -0.1402,
+    -0.14501,
+    -0.16221
+   ],
+   [
+    0.00597,
+    0.00515,
+    0.00541
+   ],
+   [
+    -0.27817,
+    -0.28365,
+    -0.31321
+   ]
+  ],
+  "shIrradiance": [
+   [
+    6.47003,
+    6.35561,
+    6.52362
+   ],
+   [
+    3.17354,
+    3.32491,
+    3.65342
+   ],
+   [
+    -0.13913,
+    -0.13964,
+    -0.14823
+   ],
+   [
+    0.18904,
+    0.19011,
+    0.20367
+   ],
+   [
+    0.02488,
+    0.02525,
+    0.03135
+   ],
+   [
+    -0.05086,
+    -0.05135,
+    -0.05632
+   ],
+   [
+    -0.11011,
+    -0.11389,
+    -0.1274
+   ],
+   [
+    0.00469,
+    0.00405,
+    0.00425
+   ],
+   [
+    -0.21847,
+    -0.22278,
+    -0.24599
+   ]
+  ],
+  "skyIrradianceUp": 3.582
+ },
+ "mist": {
+  "source": "Poly Haven kloofendal_misty_morning_puresky (CC0)",
+  "env": "mist_512.png",
+  "bg": "mist_bg.webp",
+  "sourceMeanLuminance": 1.1342,
+  "relativeScale": 0.45,
+  "meanColorUpper": [
+   0.9722,
+   1.0019,
+   1.0634
+  ],
+  "horizonColor": [
+   0.767,
+   0.7729,
+   0.7976
+  ],
+  "zenithColor": [
+   0.9659,
+   1.027,
+   1.1394
+  ],
+  "groundColor": [
+   0.1264,
+   0.0952,
+   0.0638
+  ],
+  "bgK": 0.95,
+  "maxLuminance": 1.38,
+  "shRadiance": [
+   [
+    2.05142,
+    2.05447,
+    2.11701
+   ],
+   [
+    1.36292,
+    1.47216,
+    1.63985
+   ],
+   [
+    0.01492,
+    0.0213,
+    0.02795
+   ],
+   [
+    0.19617,
+    0.18912,
+    0.17172
+   ],
+   [
+    0.18752,
+    0.17941,
+    0.16054
+   ],
+   [
+    -0.00148,
+    0.00604,
+    0.01485
+   ],
+   [
+    -0.01582,
+    -0.03081,
+    -0.05487
+   ],
+   [
+    0.04188,
+    0.04093,
+    0.04034
+   ],
+   [
+    0.00472,
+    -0.01582,
+    -0.05067
+   ]
+  ],
+  "shIrradiance": [
+   [
+    6.44473,
+    6.45429,
+    6.65079
+   ],
+   [
+    2.85449,
+    3.08329,
+    3.43449
+   ],
+   [
+    0.03125,
+    0.04462,
+    0.05854
+   ],
+   [
+    0.41086,
+    0.39608,
+    0.35964
+   ],
+   [
+    0.14728,
+    0.14091,
+    0.12609
+   ],
+   [
+    -0.00116,
+    0.00475,
+    0.01166
+   ],
+   [
+    -0.01243,
+    -0.0242,
+    -0.04309
+   ],
+   [
+    0.03289,
+    0.03214,
+    0.03168
+   ],
+   [
+    0.00371,
+    -0.01243,
+    -0.03979
+   ]
+  ],
+  "skyIrradianceUp": 3.333
+ },
+ "storm": {
+  "source": "Poly Haven overcast_soil_puresky (CC0)",
+  "env": "storm_512.png",
+  "bg": "storm_bg.webp",
+  "sourceMeanLuminance": 1.2635,
+  "relativeScale": 0.22,
+  "meanColorUpper": [
+   0.9866,
+   0.9997,
+   1.0427
+  ],
+  "horizonColor": [
+   0.8069,
+   0.7642,
+   0.7313
+  ],
+  "zenithColor": [
+   1.2737,
+   1.3032,
+   1.3796
+  ],
+  "groundColor": [
+   0.1283,
+   0.095,
+   0.0626
+  ],
+  "bgK": 0.55,
+  "maxLuminance": 3.01,
+  "shRadiance": [
+   [
+    2.08575,
+    2.04863,
+    2.06788
+   ],
+   [
+    1.48124,
+    1.56753,
+    1.709
+   ],
+   [
+    -0.16159,
+    -0.13302,
+    -0.10658
+   ],
+   [
+    0.21297,
+    0.18515,
+    0.16007
+   ],
+   [
+    0.20022,
+    0.19609,
+    0.19683
+   ],
+   [
+    0.02009,
+    0.03272,
+    0.0471
+   ],
+   [
+    -0.21336,
+    -0.22177,
+    -0.24311
+   ],
+   [
+    -0.03936,
+    -0.02221,
+    -0.00635
+   ],
+   [
+    -0.13089,
+    -0.15493,
+    -0.19368
+   ]
+  ],
+  "shIrradiance": [
+   [
+    6.55256,
+    6.43596,
+    6.49645
+   ],
+   [
+    3.10229,
+    3.28304,
+    3.57932
+   ],
+   [
+    -0.33843,
+    -0.2786,
+    -0.22321
+   ],
+   [
+    0.44603,
+    0.38778,
+    0.33526
+   ],
+   [
+    0.15725,
+    0.15401,
+    0.15459
+   ],
+   [
+    0.01578,
+    0.0257,
+    0.03699
+   ],
+   [
+    -0.16757,
+    -0.17418,
+    -0.19094
+   ],
+   [
+    -0.03092,
+    -0.01744,
+    -0.00499
+   ],
+   [
+    -0.1028,
+    -0.12168,
+    -0.15212
+   ]
+  ],
+  "skyIrradianceUp": 3.54
+ },
+ "sunny": {
+  "source": "Poly Haven sunflowers_puresky (CC0)",
+  "env": "sunny_512.png",
+  "bg": "sunny_bg.webp",
+  "sourceMeanLuminance": 0.4416,
+  "relativeScale": 1.6,
+  "meanColorUpper": [
+   1.0064,
+   1.0024,
+   0.9577
+  ],
+  "horizonColor": [
+   1.3394,
+   1.2864,
+   1.1106
+  ],
+  "zenithColor": [
+   0.2811,
+   0.3614,
+   0.4597
+  ],
+  "groundColor": [
+   0.1308,
+   0.0952,
+   0.0575
+  ],
+  "bgK": 0.62,
+  "maxLuminance": 9.15,
+  "shRadiance": [
+   [
+    2.21189,
+    2.13933,
+    1.97183
+   ],
+   [
+    1.06878,
+    1.14005,
+    1.18581
+   ],
+   [
+    0.91006,
+    0.7831,
+    0.55295
+   ],
+   [
+    1.02757,
+    0.86707,
+    0.60264
+   ],
+   [
+    0.90314,
+    0.77901,
+    0.56731
+   ],
+   [
+    0.71679,
+    0.63265,
+    0.46772
+   ],
+   [
+    0.41432,
+    0.37705,
+    0.29702
+   ],
+   [
+    0.77495,
+    0.63579,
+    0.40135
+   ],
+   [
+    0.68681,
+    0.6365,
+    0.51623
+   ]
+  ],
+  "shIrradiance": [
+   [
+    6.94886,
+    6.72092,
+    6.19469
+   ],
+   [
+    2.23844,
+    2.38771,
+    2.48356
+   ],
+   [
+    1.90603,
+    1.64011,
+    1.15811
+   ],
+   [
+    2.15214,
+    1.81598,
+    1.26217
+   ],
+   [
+    0.70932,
+    0.61183,
+    0.44557
+   ],
+   [
+    0.56297,
+    0.49688,
+    0.36735
+   ],
+   [
+    0.32541,
+    0.29614,
+    0.23328
+   ],
+   [
+    0.60865,
+    0.49935,
+    0.31522
+   ],
+   [
+    0.53942,
+    0.4999,
+    0.40545
+   ]
+  ],
+  "skyIrradianceUp": 2.686,
+  "removedSunNormalIrradiance": [
+   14.97,
+   11.73,
+   6.62
+  ],
+  "removedSunToSkyUp": 4.49,
+  "suggestedSunColor": [
+   1.0,
+   0.8,
+   0.56
+  ],
+  "suggestedSunNormalIrradiance": 10.74,
+  "sunDir": [
+   0.6239,
+   0.4701,
+   0.6243
+  ],
+  "sunElevationDeg": 28.04,
+  "sunAzimuthDeg_atan2zx": 45.02
+ }
+}

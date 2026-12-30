@@ -1,0 +1,416 @@
+{
+ "feuille_hetre_a": {
+  "file": "feuille_hetre_a.json",
+  "tex": "prop_litiere",
+  "radius": 0.0405,
+  "height": 0.021,
+  "lod": {
+   "L0": "feuille_hetre_a_L0",
+   "L1": "feuille_hetre_a_L1",
+   "L2": "feuille_hetre_a_L2"
+  },
+  "tris": [
+   29,
+   6,
+   2
+  ],
+  "variantes": 4,
+  "uvOffset": [
+   0,
+   -0.25
+  ]
+ },
+ "feuille_hetre_b": {
+  "file": "feuille_hetre_b.json",
+  "tex": "prop_litiere",
+  "radius": 0.0423,
+  "height": 0.0265,
+  "lod": {
+   "L0": "feuille_hetre_b_L0",
+   "L1": "feuille_hetre_b_L1",
+   "L2": "feuille_hetre_b_L2"
+  },
+  "tris": [
+   28,
+   6,
+   2
+  ],
+  "variantes": 4,
+  "uvOffset": [
+   0,
+   -0.25
+  ]
+ },
+ "feuille_hetre_c": {
+  "file": "feuille_hetre_c.json",
+  "tex": "prop_litiere",
+  "radius": 0.0369,
+  "height": 0.0272,
+  "lod": {
+   "L0": "feuille_hetre_c_L0",
+   "L1": "feuille_hetre_c_L1",
+   "L2": "feuille_hetre_c_L2"
+  },
+  "tris": [
+   29,
+   6,
+   2
+  ],
+  "variantes": 4,
+  "uvOffset": [
+   0,
+   -0.25
+  ]
+ },
+ "feuille_chene_a": {
+  "file": "feuille_chene_a.json",
+  "tex": "prop_litiere",
+  "radius": 0.048,
+  "height": 0.015,
+  "lod": {
+   "L0": "feuille_chene_a_L0",
+   "L1": "feuille_chene_a_L1",
+   "L2": "feuille_chene_a_L2"
+  },
+  "tris": [
+   33,
+   6,
+   2
+  ],
+  "variantes": 4,
+  "uvOffset": [
+   0,
+   -0.25
+  ]
+ },
+ "feuille_chene_b": {
+  "file": "feuille_chene_b.json",
+  "tex": "prop_litiere",
+  "radius": 0.0435,
+  "height": 0.0173,
+  "lod": {
+   "L0": "feuille_chene_b_L0",
+   "L1": "feuille_chene_b_L1",
+   "L2": "feuille_chene_b_L2"
+  },
+  "tris": [
+   32,
+   6,
+   2
+  ],
+  "variantes": 4,
+  "uvOffset": [
+   0,
+   -0.25
+  ]
+ },
+ "feuille_erable_a": {
+  "file": "feuille_erable_a.json",
+  "tex": "prop_litiere",
+  "radius": 0.0586,
+  "height": 0.042,
+  "lod": {
+   "L0": "feuille_erable_a_L0",
+   "L1": "feuille_erable_a_L1",
+   "L2": "feuille_erable_a_L2"
+  },
+  "tris": [
+   25,
+   6,
+   2
+  ],
+  "variantes": 4,
+  "uvOffset": [
+   0,
+   -0.25
+  ]
+ },
+ "brindille_a": {
+  "file": "brindille_a.json",
+  "tex": "prop_debris",
+  "radius": 0.0756,
+  "height": 0.0143,
+  "lod": {
+   "L0": "brindille_a_L0",
+   "L1": "brindille_a_L1",
+   "L2": "brindille_a_L2"
+  },
+  "tris": [
+   96,
+   36,
+   4
+  ]
+ },
+ "brindille_b": {
+  "file": "brindille_b.json",
+  "tex": "prop_debris",
+  "radius": 0.1222,
+  "height": 0.0199,
+  "lod": {
+   "L0": "brindille_b_L0",
+   "L1": "brindille_b_L1",
+   "L2": "brindille_b_L2"
+  },
+  "tris": [
+   180,
+   42,
+   4
+  ]
+ },
+ "brindille_c": {
+  "file": "brindille_c.json",
+  "tex": "prop_debris",
+  "radius": 0.1977,
+  "height": 0.0492,
+  "lod": {
+   "L0": "brindille_c_L0",
+   "L1": "brindille_c_L1",
+   "L2": "brindille_c_L2"
+  },
+  "tris": [
+   196,
+   42,
+   4
+  ]
+ },
+ "faine_a": {
+  "file": "faine_a.json",
+  "tex": "prop_debris",
+  "radius": 0.0265,
+  "height": 0.0307,
+  "lod": {
+   "L0": "faine_a_L0",
+   "L1": "faine_a_L1",
+   "L2": "faine_a_L2"
+  },
+  "tris": [
+   244,
+   50,
+   20
+  ]
+ },
+ "gland_a": {
+  "file": "gland_a.json",
+  "tex": "prop_debris",
+  "radius": 0.0256,
+  "height": 0.0168,
+  "lod": {
+   "L0": "gland_a_L0",
+   "L1": "gland_a_L1",
+   "L2": "gland_a_L2"
+  },
+  "tris": [
+   226,
+   48,
+   12
+  ]
+ },
+ "pomme_pin_a": {
+  "file": "pomme_pin_a.json",
+  "tex": "prop_debris",
+  "radius": 0.0626,
+  "height": 0.0409,
+  "lod": {
+   "L0": "pomme_pin_a_L0",
+   "L1": "pomme_pin_a_L1",
+   "L2": "pomme_pin_a_L2"
+  },
+  "tris": [
+   852,
+   60,
+   18
+  ]
+ },
+ "fougere_a": {
+  "file": "fougere_a.json",
+  "tex": "prop_fougere",
+  "radius": 0.91,
+  "height": 0.7368,
+  "lod": {
+   "L0": "fougere_a_L0",
+   "L1": "fougere_a_L1",
+   "L2": "fougere_a_L2"
+  },
+  "tris": [
+   7552,
+   728,
+   148
+  ]
+ },
+ "fougere_b": {
+  "file": "fougere_b.json",
+  "tex": "prop_fougere",
+  "radius": 0.766,
+  "height": 0.5418,
+  "lod": {
+   "L0": "fougere_b_L0",
+   "L1": "fougere_b_L1",
+   "L2": "fougere_b_L2"
+  },
+  "tris": [
+   5698,
+   560,
+   120
+  ]
+ },
+ "fougere_c": {
+  "file": "fougere_c.json",
+  "tex": "prop_fougere",
+  "radius": 0.859,
+  "height": 0.8946,
+  "lod": {
+   "L0": "fougere_c_L0",
+   "L1": "fougere_c_L1",
+   "L2": "fougere_c_L2"
+  },
+  "tris": [
+   2934,
+   1410,
+   124
+  ]
+ },
+ "herbe_a": {
+  "file": "herbe_a.json",
+  "tex": "prop_herbe",
+  "radius": 0.451,
+  "height": 0.3009,
+  "lod": {
+   "L0": "herbe_a_L0",
+   "L1": "herbe_a_L1",
+   "L2": "herbe_a_L2"
+  },
+  "tris": [
+   496,
+   116,
+   24
+  ]
+ },
+ "herbe_b": {
+  "file": "herbe_b.json",
+  "tex": "prop_herbe",
+  "radius": 0.484,
+  "height": 0.2619,
+  "lod": {
+   "L0": "herbe_b_L0",
+   "L1": "herbe_b_L1",
+   "L2": "herbe_b_L2"
+  },
+  "tris": [
+   490,
+   114,
+   24
+  ]
+ },
+ "lierre_a": {
+  "file": "lierre_a.json",
+  "tex": "prop_plantes",
+  "radius": 0.365,
+  "height": 0.0665,
+  "lod": {
+   "L0": "lierre_a_L0",
+   "L1": "lierre_a_L1",
+   "L2": "lierre_a_L2"
+  },
+  "tris": [
+   1110,
+   273,
+   40
+  ]
+ },
+ "ronce_a": {
+  "file": "ronce_a.json",
+  "tex": "prop_plantes",
+  "radius": 0.669,
+  "height": 0.3878,
+  "lod": {
+   "L0": "ronce_a_L0",
+   "L1": "ronce_a_L1",
+   "L2": "ronce_a_L2"
+  },
+  "tris": [
+   1783,
+   315,
+   58
+  ]
+ },
+ "ortie_a": {
+  "file": "ortie_a.json",
+  "tex": "prop_plantes",
+  "radius": 0.242,
+  "height": 0.6047,
+  "lod": {
+   "L0": "ortie_a_L0",
+   "L1": "ortie_a_L1",
+   "L2": "ortie_a_L2"
+  },
+  "tris": [
+   1040,
+   195,
+   70
+  ]
+ },
+ "mousse_a": {
+  "file": "mousse_a.json",
+  "tex": "prop_mousse",
+  "radius": 0.086,
+  "height": 0.0631,
+  "lod": {
+   "L0": "mousse_a_L0",
+   "L1": "mousse_a_L1",
+   "L2": "mousse_a_L2"
+  },
+  "tris": [
+   864,
+   107,
+   18
+  ]
+ },
+ "champignon_a": {
+  "file": "champignon_a.json",
+  "tex": "prop_champi",
+  "radius": 0.098,
+  "height": 0.1022,
+  "lod": {
+   "L0": "champignon_a_L0",
+   "L1": "champignon_a_L1",
+   "L2": "champignon_a_L2"
+  },
+  "tris": [
+   1156,
+   254,
+   31
+  ]
+ },
+ "champignon_b": {
+  "file": "champignon_b.json",
+  "tex": "prop_champi",
+  "radius": 0.052,
+  "height": 0.0623,
+  "lod": {
+   "L0": "champignon_b_L0",
+   "L1": "champignon_b_L1",
+   "L2": "champignon_b_L2"
+  },
+  "tris": [
+   1460,
+   230,
+   34
+  ]
+ },
+ "champignon_c": {
+  "file": "champignon_c.json",
+  "tex": "prop_champi",
+  "radius": 0.076,
+  "height": 0.109,
+  "lod": {
+   "L0": "champignon_c_L0",
+   "L1": "champignon_c_L1",
+   "L2": "champignon_c_L2"
+  },
+  "tris": [
+   1162,
+   298,
+   31
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+# essais statiques : bash audio_batch.sh nom "meteo" duree ...
+cd "$(dirname "$0")/.."; R(){ NODE_PATH=$(npm root -g) node tools/audio_test.cjs raw/audio/test/$1.wav "$2" $3 > raw/audio/test/$1.log 2>&1; python3 tools/audio_mes.py raw/audio/test/$1.wav 5,$3 | sed "s/^/$2 /"; grep -o '"err":[^]]*]' raw/audio/test/$1.log | grep -v '\[\]'; }
+R a brume 30 & R b "pluie fine" 30 & R c averse 30 & wait; R d orage 36 & R e eclaircie 30 & R f marche 25 & wait

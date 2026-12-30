@@ -1,0 +1,3 @@
+import fs from 'fs'; import {MeshoptDecoder as D} from 'three/addons/libs/meshopt_decoder.module.js'; await D.ready;
+for (const d of ['props','trees']) for (const f of fs.readdirSync('assets/'+d)) { if(!f.endsWith('.json'))continue; const J=JSON.parse(fs.readFileSync(`assets/${d}/${f}`)); if(!J.meshes)continue;
+ for (const [n,m] of Object.entries(J.meshes)) { const o=new Uint8Array(m.nv*4); D.decodeGltfBuffer(o,m.nv,4,Buffer.from(m.n,'base64'),'ATTRIBUTES'); const a=new Int8Array(o.buffer); let z=0,mn=9; for(let i=0;i<m.nv;i++){const l=Math.hypot(a[i*4],a[i*4+1],a[i*4+2])/127; if(l<.3)z++; mn=Math.min(mn,l)} if(z||mn<.8)console.log(n,m.nv,'nulles',z,mn.toFixed(2)); } }

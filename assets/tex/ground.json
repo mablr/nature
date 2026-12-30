@@ -1,0 +1,78 @@
+{
+ "litiere": {
+  "sizeM": 2.3,
+  "heightM": 0.0553,
+  "meanLinear": [
+   0.1313,
+   0.077,
+   0.0391
+  ],
+  "meanHeight": 0.519,
+  "meanRough": 0.83,
+  "specular": 0.6,
+  "sources": [
+   "Poly Haven forest_leaves_03"
+  ]
+ },
+ "humus": {
+  "sizeM": 2.35,
+  "heightM": 0.032,
+  "meanLinear": [
+   0.0548,
+   0.0376,
+   0.024
+  ],
+  "meanHeight": 0.52,
+  "meanRough": 0.947,
+  "sources": [
+   "Poly Haven mud_forest",
+   "Poly Haven forest_ground_06"
+  ],
+  "specular": 0.45
+ },
+ "mousse": {
+  "sizeM": 1.8,
+  "heightM": 0.0454,
+  "meanLinear": [
+   0.06,
+   0.067,
+   0.0203
+  ],
+  "meanHeight": 0.465,
+  "meanRough": 0.937,
+  "specular": 0.22,
+  "sources": [
+   "ambientCG Moss001"
+  ]
+ },
+ "boue": {
+  "sizeM": 2.6,
+  "heightM": 0.0399,
+  "meanLinear": [
+   0.1076,
+   0.0766,
+   0.0503
+  ],
+  "meanHeight": 0.52,
+  "meanRough": 0.575,
+  "sources": [
+   "Poly Haven brown_mud_03"
+  ],
+  "specular": 1.0
+ },
+ "gravier": {
+  "sizeM": 2.16,
+  "heightM": 0.0534,
+  "meanLinear": [
+   0.08,
+   0.0674,
+   0.0501
+  ],
+  "meanHeight": 0.396,
+  "meanRough": 0.774,
+  "sources": [
+   "Poly Haven ganges_river_pebbles"
+  ],
+  "specular": 1.0
+ }
+}

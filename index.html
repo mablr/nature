@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Sous-bois</title>
+<meta name="description" content="Une forêt française d'octobre, humide et brumeuse, en 3D temps réel WebGPU. On s'y promène à la première personne avec les flèches et la souris ; la météo change seule, brume, éclaircie, pluie, orage. Image filmée caméra au poing, son spatialisé d'oiseaux, de vent, de pluie et de ruisseau. Balade immersive, simulateur de marche, sans but ni score.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#060806;color:#e9e6dc;overflow:hidden;color-scheme:dark;font:400 18px/1.5 Cormorant,Georgia,serif}
+#vue{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none;opacity:0;transition:opacity .6s}.dedans #vue{opacity:1;cursor:grab}.prise #vue{cursor:none}
+#seuil{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;gap:18px;transition:opacity 1.6s;background:linear-gradient(#0508056b,#050805a8),url(assets/accueil.webp) 50% 50%/cover,#0d120e;text-shadow:0 1px 18px #000a}
+.dedans #seuil{opacity:0;pointer-events:none}
+h1{font-weight:400;font-size:clamp(46px,8vw,104px);line-height:1;margin:0}
+#seuil p{margin:0;max-width:34em;color:#dcdccf}
+#rail{width:min(320px,70vw);height:1px;background:#ffffff22;margin-top:14px}#bar{height:1px;background:#d9d3bd;transform:scaleX(0);transform-origin:0 0;transition:transform .4s}
+#entrer{text-shadow:none;font:inherit;font-size:22px;color:#0b0f0b;background:#dfdac8;border:0;border-radius:2px;padding:10px 34px;min-height:48px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s,background .2s}.prete #entrer{opacity:1;pointer-events:auto}.prete #rail,.prete #etape{visibility:hidden}#entrer:hover{background:#fff}#entrer:focus-visible{outline:2px solid #dfdac8;outline-offset:4px}
+#aide{position:fixed;left:28px;bottom:24px;color:#efece2;text-shadow:0 1px 10px #000c;opacity:0;transition:opacity 1.2s;pointer-events:none;font-size:17px;line-height:1.45}.aide #aide{opacity:.92}.dedans #aide{animation:a 13s 5s both}@keyframes a{0%,100%{opacity:0}12%,80%{opacity:.85}}.aide.dedans #aide{animation:none}
+#lienCredits{font:inherit;font-size:16px;color:#c9cbbb;background:none;border:0;padding:10px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c9cbbb66}#lienCredits:hover,#lienCredits:focus-visible{color:#dfdac8}
+#credits{width:min(900px,92vw);max-height:84vh;overflow:auto;background:#10150f;color:#c9c8ba;border:0;padding:28px clamp(18px,4vw,44px) 40px;font-size:16px}#credits::backdrop{background:#000a}#credits h3{font-weight:500;font-size:26px;margin:28px 0 6px;color:#e9e6dc}#credits h4{font-weight:500;font-size:19px;margin:20px 0 4px}#credits p{margin:4px 0 8px;max-width:62ch}#credits table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.35}#credits td{padding:5px 12px 5px 0;vertical-align:top;overflow-wrap:anywhere}#credits a{color:#b9c79a}#fermer{position:sticky;top:0;float:right;font:inherit;background:#dfdac8;color:#0b0f0b;border:0;border-radius:2px;padding:6px 18px;min-height:40px;cursor:pointer}
+#erreur{display:none}.erreur #erreur{display:grid;position:fixed;inset:0;place-content:center;padding:32px;background:linear-gradient(#050805a8,#050805c4),url(assets/accueil.webp) 50% 50%/cover,#0a0e0a;text-shadow:0 1px 12px #000;font-size:21px;text-align:center;max-width:none}.erreur #erreur p{max-width:32em}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="vue" tabindex="0" aria-label="Vue de la forêt"></canvas>
+<main id="seuil"><h1>Sous-bois</h1><p>Une hêtraie d'octobre, après la pluie. Mettez un casque, montez le son, passez en plein écran.</p><div id="rail"><div id="bar"></div></div><p id="etape" aria-live="polite">Le relief</p><button id="entrer" disabled>Entrer</button><button id="lienCredits">Crédits</button></main>
+<dialog id="credits" aria-label="Crédits"><button id="fermer">Fermer</button><div id="creditsTxt"></div></dialog>
+<div id="aide">Flèches : marcher et tourner. Souris : regarder (cliquer pour la capturer).<br>Maj : presser le pas. C : promenade filmée.<br>1 à 6 : brume, éclaircie, vent, pluie, orage, rayons. 0 : météo libre.<br>F : plein écran. M : silence. H : cette aide.</div>
+<div id="erreur" role="alert"><p id="erreurTxt"></p></div>
+<script>
+{const d=document.getElementById('credits');document.getElementById('lienCredits').onclick=async()=>{const t=document.getElementById('creditsTxt');if(!t.firstChild)t.innerHTML=await fetch('assets/credits.txt').then(r=>r.text()).catch(()=>'Crédits indisponibles.');d.showModal()};document.getElementById('fermer').onclick=()=>d.close();d.addEventListener('keydown',e=>e.stopPropagation())}
+</script>
+<script type="module" src="src/main.js"></script>
+</body></html>

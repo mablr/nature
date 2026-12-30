@@ -1,0 +1,3 @@
+#!/bin/bash
+# série de contrôle : serie.sh préfixe
+cd "$(dirname "$0")/.."; TO=150000 nice -n -5 timeout 2400 node tools/shot.js "$1" "q=haute&canopy=2048&canLod=2&texHi=1024&texLo=512&w=960&h=540&meteo=brume" "App.look(30,75.1,.05,.02)@@App.look(98,57,2.6,-.12)@@App.weather.snap('eclaircie');App.look(57,72.6,.1,-.05)@@App.look(66,72.7,-.3,.75)@@App.look(110,46,1.62,-.22)@@App.weather.snap('couvert');App.look(130,56,.7,-.08)@@App.weather.snap('pluie');App.look(80,65.4,-.6,-.25)@@App.weather.snap('orage');App.look(20,74.6,.05,.03)@@App.weather.snap('rayons');App.look(40,74.8,.2,.08)@@App.weather.snap('eclaircie');App.frozen=false;App.walker.auto=true;App.walker.place(70,72.5,-.4)" "${2:-6}" 2>&1 | grep --line-buffered -v 404 | stdbuf -oL cut -c1-1800

@@ -1,0 +1,15 @@
+// Altitude des rochers et du bois posés dans le lit, sur la grille en bande du solveur -> raw/riv_roches.bin. node tools/riviere_roches.mjs
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+import { MeshoptDecoder as D } from 'three/addons/libs/meshopt_decoder.module.js';
+const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), L = 160, N = 3072, C = 160, dx = L / N; await D.ready;
+const Y = JSON.parse(fs.readFileSync(R + '/assets/world/layout.json')), off = Y.bande.off, out = new Float32Array(N * C).fill(-9), M = {};
+const mesh = n => M[n] ??= (() => { const J = JSON.parse(fs.readFileSync(`${R}/assets/props/${n}.json`)), m = J.meshes[n + '_L0'], dec = (s, c, st, mode) => { const o = new Uint8Array(c * st); D.decodeGltfBuffer(o, c, st, Buffer.from(s, 'base64'), mode); return o.buffer; }; const p = new Uint16Array(dec(m.p, m.nv, 8, 'ATTRIBUTES')), i = new Uint32Array(dec(m.i, m.ni, 4, 'TRIANGLES')), P = new Float32Array(m.nv * 3); for (let k = 0; k < m.nv; k++) for (let a = 0; a < 3; a++) P[k * 3 + a] = p[k * 4 + a] / 65535 * m.ext[a] + m.min[a]; return { P, i }; })();
+let nb = 0;
+for (const t of Y.inst) {
+  const n = Y.types[t[0]]; if (!/^(rocher)/.test(n)) continue; const row = Math.floor(t[3] / dx) % N, col = t[1] / dx - off[row]; if (col < -20 || col > C + 20) continue; nb++;
+  const { P, i } = mesh(n), s = t[5], c = Math.cos(t[4]), sn = Math.sin(t[4]), ux = Math.cos(t[7]) * t[6], uz = Math.sin(t[7]) * t[6], uy = Math.sqrt(Math.max(1 - ux * ux - uz * uz, .05)), l = Math.hypot(uy, ux), tx = [uy / l, -ux / l, 0], tz = [tx[1] * uz - tx[2] * uy, tx[2] * ux - tx[0] * uz, tx[0] * uy - tx[1] * ux], Q = new Float32Array(P.length);
+  for (let k = 0; k < P.length; k += 3) { const x = P[k] * s, y = P[k + 1] * s, z = P[k + 2] * s, rx = x * c + z * sn, rz = z * c - x * sn; Q[k] = t[1] + tx[0] * rx + ux * y + tz[0] * rz; Q[k + 1] = t[2] + tx[1] * rx + uy * y + tz[1] * rz; Q[k + 2] = t[3] + tx[2] * rx + uz * y + tz[2] * rz; }
+  for (let f = 0; f < i.length; f += 3) { const [a, b, d] = [i[f] * 3, i[f + 1] * 3, i[f + 2] * 3], z0 = Math.min(Q[a + 2], Q[b + 2], Q[d + 2]), z1 = Math.max(Q[a + 2], Q[b + 2], Q[d + 2]), x0 = Math.min(Q[a], Q[b], Q[d]), x1 = Math.max(Q[a], Q[b], Q[d]), A = (Q[b] - Q[a]) * (Q[d + 2] - Q[a + 2]) - (Q[d] - Q[a]) * (Q[b + 2] - Q[a + 2]); if (Math.abs(A) < 1e-12) continue;
+    for (let r = Math.ceil(z0 / dx - .5); r <= Math.floor(z1 / dx - .5); r++) { const w = (r % N + N) % N, z = (r + .5) * dx; for (let q = Math.max(0, Math.ceil(x0 / dx - .5) - off[w]); q <= Math.min(C - 1, Math.floor(x1 / dx - .5) - off[w]); q++) { const x = (q + off[w] + .5) * dx, u = ((x - Q[a]) * (Q[d + 2] - Q[a + 2]) - (Q[d] - Q[a]) * (z - Q[a + 2])) / A, v = ((Q[b] - Q[a]) * (z - Q[a + 2]) - (x - Q[a]) * (Q[b + 2] - Q[a + 2])) / A; if (u < 0 || v < 0 || u + v > 1) continue; const h = Q[a + 1] + u * (Q[b + 1] - Q[a + 1]) + v * (Q[d + 1] - Q[a + 1]), o = w * C + q; if (h > out[o]) out[o] = h; } } }
+}
+fs.writeFileSync(R + '/raw/riv_roches.bin', Buffer.from(out.buffer)); console.log(nb, 'objets,', out.reduce((a, v) => a + (v > -8), 0), 'cellules couvertes');

@@ -1,0 +1,6 @@
+node_modules/
+raw/
+shots/
+dist/
+dev.html
+__pycache__/
